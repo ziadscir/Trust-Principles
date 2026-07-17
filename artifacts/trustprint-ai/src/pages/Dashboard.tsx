@@ -68,7 +68,7 @@ export function Dashboard() {
               <Fingerprint className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="font-bold text-xl tracking-tight leading-none text-foreground">SafePay AI</h1>
+              <h1 className="font-bold text-xl tracking-tight leading-none text-foreground">TrustPrint AI</h1>
               <span className="text-xs text-muted-foreground uppercase tracking-widest font-medium">Risk Terminal</span>
             </div>
           </div>
