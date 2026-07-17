@@ -6,32 +6,27 @@ import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import { FormField, FormItem, FormLabel, FormControl, FormMessage } from '@/components/ui/form';
-import { Search, MapPin, Monitor, CreditCard, Clock, Target, Loader2 } from 'lucide-react';
+import { Search, MapPin, Monitor, CreditCard, Clock, Target } from 'lucide-react';
 
-interface TransactionFormProps {
-  isAnalyzing: boolean;
-}
-
-export function TransactionForm({ isAnalyzing }: TransactionFormProps) {
+export function TransactionForm() {
   const { control } = useFormContext();
 
   return (
-    <Card className="h-full border-border bg-white shadow-sm flex flex-col border-l-4 border-l-primary" data-testid="card-transaction-form">
+    <Card className="h-full border-border/50 bg-card/50 backdrop-blur-sm shadow-md flex flex-col" data-testid="card-transaction-form">
       <CardHeader className="pb-4">
         <div className="flex items-center gap-2 text-primary">
           <CreditCard className="h-5 w-5" />
-          <CardTitle className="text-lg text-foreground font-semibold">Transaction Information</CardTitle>
+          <CardTitle className="text-lg text-foreground font-semibold">Transaction Payload</CardTitle>
         </div>
-        <CardDescription className="text-muted-foreground text-xs">Live incoming transaction data payload.</CardDescription>
+        <CardDescription className="text-muted-foreground text-xs">Simulated incoming transaction.</CardDescription>
       </CardHeader>
       <CardContent className="flex-1 flex flex-col">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-4 flex-1">
-          
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1">
           <FormField control={control} name="transaction.amount" render={({ field }) => (
             <FormItem>
-              <FormLabel className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider"><CreditCard className="w-3.5 h-3.5"/> Amount ($)</FormLabel>
+              <FormLabel className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Amount ($)</FormLabel>
               <FormControl>
-                <Input type="number" {...field} onChange={e => field.onChange(parseFloat(e.target.value))} className="font-mono bg-white focus-visible:ring-primary/50" data-testid="input-transaction-amount" />
+                <Input type="number" {...field} onChange={e => field.onChange(parseFloat(e.target.value))} className="font-mono bg-background/50 focus-visible:ring-primary/50" />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -39,9 +34,9 @@ export function TransactionForm({ isAnalyzing }: TransactionFormProps) {
 
           <FormField control={control} name="transaction.time" render={({ field }) => (
             <FormItem>
-              <FormLabel className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider"><Clock className="w-3.5 h-3.5"/> Time</FormLabel>
+              <FormLabel className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Time</FormLabel>
               <FormControl>
-                <Input type="time" {...field} className="font-mono bg-white focus-visible:ring-primary/50" data-testid="input-transaction-time" />
+                <Input type="time" {...field} className="font-mono bg-background/50 focus-visible:ring-primary/50" />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -49,9 +44,9 @@ export function TransactionForm({ isAnalyzing }: TransactionFormProps) {
 
           <FormField control={control} name="transaction.country" render={({ field }) => (
             <FormItem>
-              <FormLabel className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider"><MapPin className="w-3.5 h-3.5"/> Country</FormLabel>
+              <FormLabel className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Country</FormLabel>
               <FormControl>
-                <Input {...field} className="bg-white focus-visible:ring-primary/50" data-testid="input-transaction-country" />
+                <Input {...field} className="bg-background/50 focus-visible:ring-primary/50" />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -59,9 +54,9 @@ export function TransactionForm({ isAnalyzing }: TransactionFormProps) {
 
           <FormField control={control} name="transaction.city" render={({ field }) => (
             <FormItem>
-              <FormLabel className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider"><MapPin className="w-3.5 h-3.5"/> City</FormLabel>
+              <FormLabel className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">City</FormLabel>
               <FormControl>
-                <Input {...field} className="bg-white focus-visible:ring-primary/50" data-testid="input-transaction-city" />
+                <Input {...field} className="bg-background/50 focus-visible:ring-primary/50" />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -69,10 +64,10 @@ export function TransactionForm({ isAnalyzing }: TransactionFormProps) {
 
           <FormField control={control} name="transaction.merchantCategory" render={({ field }) => (
             <FormItem>
-              <FormLabel className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider"><Target className="w-3.5 h-3.5"/> Merchant Category</FormLabel>
+              <FormLabel className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Merchant Category</FormLabel>
               <Select onValueChange={field.onChange} defaultValue={field.value}>
                 <FormControl>
-                  <SelectTrigger className="bg-white focus-visible:ring-primary/50" data-testid="select-transaction-category">
+                  <SelectTrigger className="bg-background/50 focus-visible:ring-primary/50">
                     <SelectValue placeholder="Select category" />
                   </SelectTrigger>
                 </FormControl>
@@ -95,7 +90,7 @@ export function TransactionForm({ isAnalyzing }: TransactionFormProps) {
             <FormItem>
               <FormLabel className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Merchant Name</FormLabel>
               <FormControl>
-                <Input {...field} className="bg-white focus-visible:ring-primary/50" data-testid="input-transaction-merchant" />
+                <Input {...field} className="bg-background/50 focus-visible:ring-primary/50" />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -103,9 +98,9 @@ export function TransactionForm({ isAnalyzing }: TransactionFormProps) {
 
           <FormField control={control} name="transaction.deviceName" render={({ field }) => (
             <FormItem>
-              <FormLabel className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider"><Monitor className="w-3.5 h-3.5"/> Device Name</FormLabel>
+              <FormLabel className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Device Name</FormLabel>
               <FormControl>
-                <Input {...field} className="bg-white focus-visible:ring-primary/50" data-testid="input-transaction-device" />
+                <Input {...field} className="bg-background/50 focus-visible:ring-primary/50" />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -115,7 +110,7 @@ export function TransactionForm({ isAnalyzing }: TransactionFormProps) {
             <FormItem>
               <FormLabel className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Browser</FormLabel>
               <FormControl>
-                <Input {...field} className="bg-white focus-visible:ring-primary/50" data-testid="input-transaction-browser" />
+                <Input {...field} className="bg-background/50 focus-visible:ring-primary/50" />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -125,7 +120,7 @@ export function TransactionForm({ isAnalyzing }: TransactionFormProps) {
             <FormItem>
               <FormLabel className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Operating System</FormLabel>
               <FormControl>
-                <Input {...field} className="bg-white focus-visible:ring-primary/50" data-testid="input-transaction-os" />
+                <Input {...field} className="bg-background/50 focus-visible:ring-primary/50" />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -135,7 +130,7 @@ export function TransactionForm({ isAnalyzing }: TransactionFormProps) {
             <FormItem>
               <FormLabel className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Transactions (5m)</FormLabel>
               <FormControl>
-                <Input type="number" {...field} onChange={e => field.onChange(parseInt(e.target.value))} className="font-mono bg-white focus-visible:ring-primary/50" data-testid="input-transaction-recent-count" />
+                <Input type="number" {...field} onChange={e => field.onChange(parseInt(e.target.value))} className="font-mono bg-background/50 focus-visible:ring-primary/50" />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -145,7 +140,7 @@ export function TransactionForm({ isAnalyzing }: TransactionFormProps) {
             <FormItem>
               <FormLabel className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Beneficiary Name</FormLabel>
               <FormControl>
-                <Input {...field} className="bg-white focus-visible:ring-primary/50" data-testid="input-transaction-beneficiary-name" />
+                <Input {...field} className="bg-background/50 focus-visible:ring-primary/50" />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -155,7 +150,7 @@ export function TransactionForm({ isAnalyzing }: TransactionFormProps) {
             <FormItem>
               <FormLabel className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Beneficiary Bank</FormLabel>
               <FormControl>
-                <Input {...field} className="bg-white focus-visible:ring-primary/50" data-testid="input-transaction-beneficiary-bank" />
+                <Input {...field} className="bg-background/50 focus-visible:ring-primary/50" />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -163,37 +158,37 @@ export function TransactionForm({ isAnalyzing }: TransactionFormProps) {
 
           <div className="col-span-1 md:col-span-2 pt-2 grid grid-cols-2 gap-4">
             <FormField control={control} name="transaction.vpnDetected" render={({ field }) => (
-              <FormItem className="flex flex-row items-center justify-between p-3 border rounded-md bg-muted/10 space-y-0 shadow-sm">
+              <FormItem className="flex flex-row items-center justify-between p-3 border rounded-md bg-background/30 space-y-0 shadow-sm border-border/50">
                 <FormLabel className="cursor-pointer text-sm font-medium">VPN Detected</FormLabel>
                 <FormControl>
-                  <Switch checked={field.value} onCheckedChange={field.onChange} data-testid="switch-vpn" />
+                  <Switch checked={field.value} onCheckedChange={field.onChange} />
                 </FormControl>
               </FormItem>
             )} />
 
             <FormField control={control} name="transaction.cardPresent" render={({ field }) => (
-              <FormItem className="flex flex-row items-center justify-between p-3 border rounded-md bg-muted/10 space-y-0 shadow-sm">
+              <FormItem className="flex flex-row items-center justify-between p-3 border rounded-md bg-background/30 space-y-0 shadow-sm border-border/50">
                 <FormLabel className="cursor-pointer text-sm font-medium">Card Present</FormLabel>
                 <FormControl>
-                  <Switch checked={field.value} onCheckedChange={field.onChange} data-testid="switch-card-present" />
+                  <Switch checked={field.value} onCheckedChange={field.onChange} />
                 </FormControl>
               </FormItem>
             )} />
 
             <FormField control={control} name="transaction.newBeneficiary" render={({ field }) => (
-              <FormItem className="flex flex-row items-center justify-between p-3 border rounded-md bg-muted/10 space-y-0 shadow-sm">
+              <FormItem className="flex flex-row items-center justify-between p-3 border rounded-md bg-background/30 space-y-0 shadow-sm border-border/50">
                 <FormLabel className="cursor-pointer text-sm font-medium">New Beneficiary</FormLabel>
                 <FormControl>
-                  <Switch checked={field.value} onCheckedChange={field.onChange} data-testid="switch-new-beneficiary" />
+                  <Switch checked={field.value} onCheckedChange={field.onChange} />
                 </FormControl>
               </FormItem>
             )} />
 
             <FormField control={control} name="transaction.newMerchant" render={({ field }) => (
-              <FormItem className="flex flex-row items-center justify-between p-3 border rounded-md bg-muted/10 space-y-0 shadow-sm">
+              <FormItem className="flex flex-row items-center justify-between p-3 border rounded-md bg-background/30 space-y-0 shadow-sm border-border/50">
                 <FormLabel className="cursor-pointer text-sm font-medium">New Merchant</FormLabel>
                 <FormControl>
-                  <Switch checked={field.value} onCheckedChange={field.onChange} data-testid="switch-new-merchant" />
+                  <Switch checked={field.value} onCheckedChange={field.onChange} />
                 </FormControl>
               </FormItem>
             )} />
@@ -201,24 +196,13 @@ export function TransactionForm({ isAnalyzing }: TransactionFormProps) {
 
         </div>
 
-        <div className="mt-6 pt-4 border-t sticky bottom-0 bg-white pb-1">
+        <div className="mt-6 pt-4 border-t border-border/50 sticky bottom-0 pb-1">
           <Button 
             type="submit" 
-            className="w-full h-14 text-md font-semibold bg-primary hover:bg-primary/90 text-white shadow-md transition-all rounded-xl"
-            disabled={isAnalyzing}
-            data-testid="button-analyze-transaction"
+            className="w-full h-12 text-md font-medium group"
           >
-            {isAnalyzing ? (
-              <>
-                <Loader2 className="w-5 h-5 mr-2 animate-spin" />
-                Analyzing...
-              </>
-            ) : (
-              <>
-                <Search className="w-5 h-5 mr-2" />
-                Analyze Transaction
-              </>
-            )}
+            <Search className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
+            Analyze Transaction
           </Button>
         </div>
       </CardContent>
