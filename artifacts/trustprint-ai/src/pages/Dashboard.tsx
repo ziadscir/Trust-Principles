@@ -82,12 +82,16 @@ export function Dashboard() {
       </header>
       <main className="flex-1 container mx-auto px-4 py-6">
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-[calc(100vh-8rem)] min-h-[800px]">
-            <div className="lg:col-span-7 flex flex-col gap-6 h-full">
-              <div className="flex-1 min-h-[400px]"><TransactionForm /></div>
-              <div className="flex-1 min-h-[400px]"><ProfileForm /></div>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div className="lg:col-span-7 flex flex-col gap-5">
+              <TransactionForm />
+              <ProfileForm />
             </div>
-            <div className="lg:col-span-5 h-full"><FraudResult result={result} /></div>
+            <div className="lg:col-span-5">
+              <div className="lg:sticky lg:top-20">
+                <FraudResult result={result} />
+              </div>
+            </div>
           </form>
         </Form>
       </main>

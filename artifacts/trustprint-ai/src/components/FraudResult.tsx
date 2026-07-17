@@ -41,7 +41,7 @@ const Counter = ({ value }: { value: number }) => {
 export function FraudResult({ result }: FraudResultProps) {
   if (!result) {
     return (
-      <Card className="h-full border-border/50 bg-card/50 backdrop-blur-sm shadow-md flex flex-col items-center justify-center text-center p-8">
+      <Card className="border-border/50 bg-card/50 backdrop-blur-sm shadow-md flex flex-col items-center justify-center text-center p-8 min-h-[320px]">
         <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mb-6">
           <Fingerprint className="w-10 h-10 text-primary/40" />
         </div>
@@ -70,9 +70,9 @@ export function FraudResult({ result }: FraudResultProps) {
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.4 }}
-      className="h-full"
+      className="w-full"
     >
-      <Card className="h-full border-border/50 bg-card/50 backdrop-blur-sm shadow-md flex flex-col relative overflow-hidden">
+      <Card className="border-border/50 bg-card/50 backdrop-blur-sm shadow-md flex flex-col relative overflow-hidden">
         {/* Decorative background glow */}
         <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -mr-32 -mt-32 pointer-events-none" />
 
@@ -88,37 +88,37 @@ export function FraudResult({ result }: FraudResultProps) {
           </div>
         </CardHeader>
         
-        <CardContent className="flex-1 overflow-y-auto scrollbar-thin flex flex-col gap-6">
+        <CardContent className="flex flex-col gap-4">
           
-          <div className="flex flex-col items-center justify-center py-4">
+          <div className="flex flex-col items-center justify-center py-2">
             <div className="relative">
-              <svg className="w-48 h-48 transform -rotate-90">
+              <svg className="w-40 h-40 transform -rotate-90">
                 <circle
-                  cx="96"
-                  cy="96"
-                  r="80"
+                  cx="80"
+                  cy="80"
+                  r="68"
                   stroke="currentColor"
                   strokeWidth="8"
                   fill="transparent"
                   className="text-muted/30"
                 />
                 <motion.circle
-                  cx="96"
-                  cy="96"
-                  r="80"
+                  cx="80"
+                  cy="80"
+                  r="68"
                   stroke="currentColor"
                   strokeWidth="8"
                   fill="transparent"
                   strokeLinecap="round"
-                  strokeDasharray="502.65"
-                  initial={{ strokeDashoffset: 502.65 }}
-                  animate={{ strokeDashoffset: 502.65 - (502.65 * score) / 100 }}
+                  strokeDasharray="427.26"
+                  initial={{ strokeDashoffset: 427.26 }}
+                  animate={{ strokeDashoffset: 427.26 - (427.26 * score) / 100 }}
                   transition={{ duration: 1.2, ease: "easeOut" }}
                   className={riskColorClass}
                 />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-5xl font-bold font-mono tracking-tighter text-foreground">
+                <span className="text-4xl font-bold font-mono tracking-tighter text-foreground">
                   <Counter value={score} />
                 </span>
                 <span className="text-xs font-medium text-muted-foreground mt-1 uppercase tracking-widest">Score</span>
@@ -126,7 +126,7 @@ export function FraudResult({ result }: FraudResultProps) {
             </div>
           </div>
 
-          <div className={`p-5 rounded-lg border ${riskBg} flex flex-col items-center text-center space-y-3 relative overflow-hidden`}>
+          <div className={`p-4 rounded-lg border ${riskBg} flex flex-col items-center text-center space-y-2 relative overflow-hidden`}>
             <DecisionIcon className="w-8 h-8" />
             <div>
               <h4 className="font-bold text-sm uppercase tracking-wider mb-1">Recommended Action</h4>
@@ -165,7 +165,7 @@ export function FraudResult({ result }: FraudResultProps) {
             )}
           </div>
 
-          <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 mb-4">
+          <div className="bg-primary/5 border border-primary/20 rounded-lg p-4">
             <div className="flex gap-3">
               <Info className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
               <p className="text-sm text-foreground leading-relaxed">

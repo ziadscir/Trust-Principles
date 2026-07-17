@@ -11,8 +11,8 @@ export function ProfileForm() {
   const { control } = useFormContext();
 
   return (
-    <Card className="h-full border-border/50 bg-card/50 backdrop-blur-sm shadow-md flex flex-col" data-testid="card-profile-form">
-      <CardHeader className="pb-4">
+    <Card className="border-border/50 bg-card/50 backdrop-blur-sm shadow-md" data-testid="card-profile-form">
+      <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-foreground">
             <UserCircle className="h-5 w-5 text-primary" />
@@ -23,8 +23,8 @@ export function ProfileForm() {
           </Badge>
         </div>
       </CardHeader>
-      <CardContent className="flex-1 flex flex-col gap-4 overflow-y-auto pr-2 scrollbar-thin">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <CardContent>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           <FormField control={control} name="profile.normalCountry" render={({ field }) => (
             <FormItem>
               <FormLabel className="text-xs">Country</FormLabel>

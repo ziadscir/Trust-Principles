@@ -12,16 +12,16 @@ export function TransactionForm() {
   const { control } = useFormContext();
 
   return (
-    <Card className="h-full border-border/50 bg-card/50 backdrop-blur-sm shadow-md flex flex-col" data-testid="card-transaction-form">
-      <CardHeader className="pb-4">
+    <Card className="border-border/50 bg-card/50 backdrop-blur-sm shadow-md" data-testid="card-transaction-form">
+      <CardHeader className="pb-3">
         <div className="flex items-center gap-2 text-primary">
           <CreditCard className="h-5 w-5" />
           <CardTitle className="text-lg text-foreground font-semibold">Transaction Payload</CardTitle>
         </div>
         <CardDescription className="text-muted-foreground text-xs">Simulated incoming transaction.</CardDescription>
       </CardHeader>
-      <CardContent className="flex-1 flex flex-col">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1">
+      <CardContent>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           <FormField control={control} name="transaction.amount" render={({ field }) => (
             <FormItem>
               <FormLabel className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Amount ($)</FormLabel>
@@ -156,7 +156,7 @@ export function TransactionForm() {
             </FormItem>
           )} />
 
-          <div className="col-span-1 md:col-span-2 pt-2 grid grid-cols-2 gap-4">
+          <div className="col-span-1 md:col-span-2 grid grid-cols-2 gap-3">
             <FormField control={control} name="transaction.vpnDetected" render={({ field }) => (
               <FormItem className="flex flex-row items-center justify-between p-3 border rounded-md bg-background/30 space-y-0 shadow-sm border-border/50">
                 <FormLabel className="cursor-pointer text-sm font-medium">VPN Detected</FormLabel>
@@ -196,7 +196,7 @@ export function TransactionForm() {
 
         </div>
 
-        <div className="mt-6 pt-4 border-t border-border/50 sticky bottom-0 pb-1">
+        <div className="mt-4 pt-4 border-t border-border/50">
           <Button 
             type="submit" 
             className="w-full h-12 text-md font-medium group"
